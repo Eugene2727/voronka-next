@@ -18,17 +18,21 @@ export default function SpecialPage() {
 	const [isPayDisabled, setIsPayDisabled] = useState(true)
 	const [payBtnText, setPayBtnText] = useState('PAY')
 
+	// НОВЫЙ СТЕЙТ ДЛЯ БЛОКИРОВКИ EMAIL
+	const [isEmailLocked, setIsEmailLocked] = useState(false)
+
 	const sdkInitRef = useRef(false)
 	const submitCardRef = useRef<any>(null)
 
 	useEffect(() => {
-		if (!sessionStorage.getItem('userEmail')) {
-			window.location.replace('/home-email')
-		}
-
+		// useEffect выполняется только в браузере, так что здесь sessionStorage безопасен
 		const savedEmail = sessionStorage.getItem('userEmail')
-		if (savedEmail) {
+
+		if (!savedEmail) {
+			window.location.replace('/home-email')
+		} else {
 			setEmail(savedEmail)
+			setIsEmailLocked(true) // Блокируем инпут
 			preparePayment(savedEmail)
 		}
 	}, [])
@@ -181,7 +185,6 @@ export default function SpecialPage() {
 				strategy='afterInteractive'
 			/>
 
-			{/* CSS СТИЛИ ДЛЯ КРАСИВЫХ ИНПУТОВ И ОТКЛЮЧЕНИЯ УРОДЛИВЫХ РАМОК IFRAME */}
 			<style
 				dangerouslySetInnerHTML={{
 					__html: `
@@ -205,7 +208,6 @@ export default function SpecialPage() {
 					display: flex;
 					align-items: center;
 				}
-				/* МАГИЯ: Убираем вдавленные рамки у iframe виджета */
 				.truegate-field iframe {
 					border: none !important;
 					margin: 0 !important;
@@ -322,7 +324,7 @@ export default function SpecialPage() {
 							style={{ borderColor: '#007bff' }}
 							value={email}
 							onChange={e => setEmail(e.target.value)}
-							disabled={!!sessionStorage.getItem('userEmail')}
+							disabled={isEmailLocked}
 							required
 						/>
 					</div>
@@ -331,7 +333,6 @@ export default function SpecialPage() {
 					<div className='relative-container'>
 						<div className='input-group'>
 							<span className='form-label'>Payment card number</span>
-							{/* Используем новый класс для контейнера */}
 							<div id='card-number' className='truegate-field'></div>
 						</div>
 
