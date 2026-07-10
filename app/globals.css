@@ -1,0 +1,1524 @@
+@font-face {
+    font-family: 'Roboto';
+    font-display: swap;
+    src: url('/fonts/roboto.woff2') format("woff2");
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-display: swap;
+    src: url('/fonts/inter.woff2') format("woff2");
+}
+
+/* СБРОС И БАЗОВЫЕ НАСТРОЙКИ */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ECECEC;
+    /* Серый фон страницы для контраста с контейнером */
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2 {
+    padding: 0;
+    margin: 0;
+}
+
+p {
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* БЕГУЩАЯ СТРОКА НА ВСЮ ШИРИНУ (Движение СЛЕВА НАПРАВО) */
+.top-marquee-container {
+    width: 100vw;
+    background-color: #C33515;
+    color: #FFFFFF;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+}
+
+.marquee-text {
+    display: inline-block;
+    /* Анимация движения слева направо */
+    animation: marquee-left-to-right 12s linear infinite;
+}
+
+@keyframes marquee-left-to-right {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+/* ОСНОВНОЙ КОНТЕЙНЕР 382px */
+.app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    background-color: #ECECEC;
+    /* Светло-серый фон как на макете */
+    padding: 15px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ОСНОВНОЙ КОНТЕЙНЕР УГРОЗ */
+.threat-box {
+    margin-top: 30px;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* СТИЛИ ДЛЯ ВИДЕО */
+.threat-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Растягивает видео на весь блок, обрезая лишнее без искажений */
+    z-index: 0;
+}
+
+/* ЗАТЕМНЕНИЕ ПОВЕРХ ВИДЕО (опционально) */
+.threat-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(2, 5, 16, 0.5);
+    /* Полупрозрачный темно-синий цвет */
+    z-index: 1;
+}
+
+/* ПОДНИМАЕМ ВЕСЬ КОНТЕНТ ПОВЕРХ ВИДЕО И ЗАТЕМНЕНИЯ */
+.threat-box>*:not(.threat-video-bg):not(.threat-overlay) {
+    position: relative;
+    z-index: 2;
+}
+
+/* ОСТАЛЬНЫЕ СТИЛИ (оставляем без изменений) */
+.threat-scan-badge {
+    width: 100%;
+    max-width: 236px;
+    background: #FFFFFF26;
+    border: 0.5px solid #97CBFC;
+    backdrop-filter: blur(56.29999923706055px);
+    border-radius: 32px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-family: Roboto;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.img-main {
+    line-height: 1;
+    display: flex;
+    width: 210px;
+}
+
+.main-title {
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+
+
+.threat-score {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.score-number {
+    font-family: Inter;
+    font-weight: 900;
+    color: #CB1E00;
+    box-shadow: 0px 2px 7.5px 0px #00000057;
+    font-style: Black;
+    font-size: 68px;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1;
+    -webkit-text-stroke: 1px #24100D;
+}
+
+.score-total {
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 24px;
+    text-align: center;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #B1B5BF;
+    margin-left: 4px;
+}
+
+.threat-risk-badge {
+    color: #FFFFFF;
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 12px;
+    text-align: center;
+}
+
+.threat-btn {
+    background-color: #FFFFFF;
+    border: 1px solid #CECECE;
+    color: #CB1E00;
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 36px;
+    padding: 13px;
+    width: 100%;
+    max-width: 236px;
+    cursor: pointer;
+}
+
+.btn-white {
+    background-color: #FFFFFF;
+    color: #A42512;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* КАРТОЧКА ПРЕДУПРЕЖДЕНИЯ (APPLE) */
+.warning-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.warning-text {
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.warning-text span {
+    color: #C33515;
+}
+
+/* БЕЙДЖ ДОВЕРИЯ */
+.trust-badge {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.laurel {
+    color: #4285F4;
+    font-size: 24px;
+}
+
+/* СИНЯЯ КНОПКА */
+.btn-blue {
+    background: linear-gradient(180deg, #5478F9 0%, #3348D1 100%);
+    border: 1px solid #CCD5FF;
+    color: #FFFFFF;
+    border-radius: 37px;
+    padding: 12px;
+    width: 100%;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* СЕТКА ПРЕИМУЩЕСТВ (WHY CHOOSE US) */
+.section-title {
+    text-align: center;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 15px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+
+.feature-title {
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    text-align: center;
+    color: #2C2C2C;
+}
+
+.feature-desc {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #595959;
+    text-align: center;
+}
+
+/* ОТЗЫВЫ (ГОРИЗОНТАЛЬНЫЙ СКРОЛЛ) */
+.reviews-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    /* Расстояние между карточками */
+    padding-bottom: 15px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Скрытие ползунка в Firefox */
+}
+
+.reviews-container::-webkit-scrollbar {
+    display: none;
+    /* Скрытие ползунка в Chrome/Safari */
+}
+
+.review-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 15px;
+    padding: 16px 11px;
+    min-width: 86%;
+    box-sizing: border-box;
+    text-align: center;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+/* Настройки векторных звезд */
+.stars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.review-text {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #595959;
+    text-align: center;
+}
+
+.reviewer-name {
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    text-align: center;
+    color: #2C2C2C;
+}
+
+/* КАК ЭТО РАБОТАЕТ */
+.how-it-works-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.step-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 22px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.step-title {
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    color: #2C2C2C;
+    text-align: center;
+}
+
+.step-desc {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #595959;
+    text-align: center;
+}
+
+/* ФУТЕР */
+.footer-secure {
+    text-align: center;
+    font-size: 11px;
+    color: #444444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: -10px;
+}
+
+.dropdown-menu {
+    display: none;
+    /* Скрыто по умолчанию */
+    /* здесь ваши стили позиционирования, например: */
+    /* position: absolute; top: 100%; right: 0; */
+}
+
+/* ЭТОТ КЛАСС АКТИВИРУЕТ МЕНЮ ПО КЛИКУ */
+.dropdown-menu.active {
+    display: block;
+    /* Или display: flex, как у вас задумано по дизайну */
+}
+
+.app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    background-color: #EBEBEB;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ТАБЛИЦА ЛОГОВ --- */
+.log-header {
+    background-color: #0A1128;
+    color: #FFFFFF;
+    display: flex;
+    padding: 12px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.log-header .col-code {
+    width: 60px;
+}
+
+.log-header .col-process {
+    width: 80px;
+}
+
+.log-header .col-msg {
+    flex: 1;
+}
+
+.log-body {
+    height: 380px;
+    /* Фиксированная высота для логов */
+    overflow-y: auto;
+    background-color: #F0F0F0;
+    display: flex;
+    flex-direction: column;
+    /* Прячем скроллбар для красоты */
+    scrollbar-width: none;
+}
+
+.log-body::-webkit-scrollbar {
+    display: none;
+}
+
+.log-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 10px;
+    color: #333333;
+    border-bottom: 1px solid #E0E0E0;
+    animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-row .col-code {
+    width: 60px;
+    color: #555;
+}
+
+.log-row .col-process {
+    width: 80px;
+}
+
+.log-row .col-msg {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #444;
+}
+
+/* Бейджи статусов */
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 9px;
+    text-transform: lowercase;
+    border: 1px solid transparent;
+}
+
+.status-good {
+    color: #1E7E34;
+    background-color: #D4EDDA;
+    border-color: #C3E6CB;
+}
+
+.status-error {
+    color: #CC1A00;
+    background-color: #F8D7DA;
+    border-color: #F5C6CB;
+}
+
+.status-warning {
+    color: #D39E00;
+    background-color: #FFF3CD;
+    border-color: #FFEEBA;
+}
+
+/* --- БЛОК СКАНИРОВАНИЯ --- */
+.scan-area {
+    padding: 25px 20px;
+    flex: 1;
+}
+
+/* Прогресс бар */
+.progress-wrapper {
+    position: relative;
+    background-color: #F0D5C9;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: #C93005;
+    width: 0%;
+    /* Стартует с 0 */
+    transition: width 0.3s linear;
+}
+
+.progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.scan-subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Список CHECKING FOR... */
+.check-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #222;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Иконки в списке */
+.icon-state {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-empty {
+    border: 1px solid #777;
+    background: transparent;
+}
+
+.icon-alert {
+    background-color: #C93005;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    display: none;
+    /* Скрыто по умолчанию */
+}
+
+/* --- ПОПАП (MODAL) --- */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 17, 40, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background-color: #FFFFFF;
+    width: 90%;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.5s ease;
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-shield {
+    background-color: #CC1A00;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-title-box h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: #111;
+}
+
+.modal-title-box p {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.modal-title-box span {
+    color: #CC1A00;
+    font-weight: 800;
+}
+
+.modal-data-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.modal-data-label {
+    color: #666;
+}
+
+.modal-data-value {
+    font-weight: 800;
+    color: #CC1A00;
+}
+
+.modal-btn {
+    background-color: #3857D4;
+    color: #FFF;
+    border: none;
+    border-radius: 30px;
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.but-scan {
+    width: 100%;
+    display: flex;
+    margin-top: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ВЕРХНИЙ БАННЕР СТАТИСТИКИ */
+.stats-banner {
+    background-color: #DDE2EE;
+    /* Легкий сине-серый фон */
+    border: 1px solid #BECAE6;
+    border-radius: 12px;
+    width: 100%;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 10px;
+}
+
+.stats-blue {
+    color: #2D5DF2;
+    font-size: 24px;
+    font-weight: 900;
+    display: block;
+}
+
+.stats-dark {
+    color: #2C2C2C;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.app-container {
+    gap: 0px;
+}
+
+/* ЗАГОЛОВКИ */
+.main-title {
+    color: #FFFFFF;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    padding-bottom: 16px;
+}
+
+
+.mail-title {
+    color: #000;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    padding-bottom: 16px;
+}
+
+.sub-desc {
+    color: #595959;
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    text-align: center;
+    padding-bottom: 24px;
+}
+
+/* ФОРМА ВВОДА */
+.input-wrapper {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.email-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #DBDBDB;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: Inter;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 16px;
+    color: #595959;
+    transition: border-color 0.2s;
+}
+
+.email-input::placeholder {
+    color: #888888;
+}
+
+.email-input:focus {
+    border-color: #2D5DF2;
+}
+
+/* КНОПКИ БЫСТРОГО ДОМЕНА */
+.domain-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.domain-btn {
+    flex: 1;
+    background-color: #FFFFFF;
+    border: 1px solid #DBDBDB;
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-family: Inter;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 16px;
+    color: #2C2C2C;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.domain-btn:hover,
+.domain-btn:active {
+    background-color: #F8F9FA;
+    border-color: #CCCCCC;
+}
+
+/* КНОПКА CONTINUE */
+.btn-continue {
+    background-color: #3B5BDE;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    border: none;
+    border-radius: 30px;
+    width: 100%;
+    padding: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(59, 91, 222, 0.3);
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.btn-continue:active {
+    background-color: #2D4AC4;
+}
+
+/* НИЖНИЙ БЕЙДЖ ДОВЕРИЯ */
+.trust-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #444444;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.trust-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.footer-em {
+    margin-top: 8px;
+}
+
+/* Стили для заблокированной кнопки */
+.btn-blue.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    /* Отключает клики мышки */
+    cursor: not-allowed;
+    filter: grayscale(40%);
+}
+
+/* ИКОНКА НАСТРОЕК С УВЕДОМЛЕНИЕМ */
+.settings-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    margin-top: 30px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* КАРТОЧКА ПРОБЛЕМ (БЕЛАЯ) */
+.alert-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E3E3;
+    border-radius: 15px;
+    padding: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.alert-title {
+    font-family: Inter;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #2C2C2C;
+    margin-bottom: 16px;
+}
+
+.alert-title span {
+    color: #C32800;
+}
+
+.alert-desc {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #2C2C2C;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.alert-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #595959;
+}
+
+.alert-list-item:not(:last-child) {
+    margin-bottom: 16px;
+}
+
+.btn-white-red {
+    background-color: #FFFFFF;
+    border: 1px solid #CECECE;
+    border-radius: 36px;
+    width: 100%;
+    padding: 12px;
+    color: #C12C03;
+    font-family: Roboto;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* КАРТОЧКА АКЦИИ (СИНЯЯ) */
+.deal-card {
+    background-color: #E2E8F4;
+    border: 1px solid #2B57E3;
+    border-radius: 16px;
+    width: 100%;
+    padding: 25px 15px 15px 15px;
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.timer-pill {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2B57E3;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 6px 20px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+}
+
+.deal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #C4D3F8;
+    padding-bottom: 15px;
+}
+
+.deal-title {
+    color: #2B57E3;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.deal-price-box {
+    text-align: right;
+}
+
+.price-new {
+    font-size: 15px;
+    font-weight: 800;
+    color: #222222;
+}
+
+.price-old {
+    font-size: 12px;
+    color: #888888;
+    text-decoration: line-through;
+}
+
+.deal-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.deal-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #222222;
+    font-weight: 500;
+}
+
+/* СЕКЦИЯ ОПЛАТЫ */
+.section-title {
+    font-size: 17px;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    color: #2C2C2C;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.btn-apple-pay {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 37px;
+    width: 100%;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+
+
+.input-group {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.input-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.custom-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #222222;
+}
+
+.row-50-50 {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.btn-green-pay {
+    background-color: #00CD50;
+    border: 1px solid #CCD5FF;
+    color: #FFFFFF;
+    border-radius: 37px;
+    width: 100%;
+    padding: 9px;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
+
+/* СЕКЦИЯ ГАРАНТИИ */
+.guarantee-box {
+    position: relative;
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.guarantee-title {
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #2C2C2C;
+    margin-bottom: 15px;
+}
+
+.guarantee-stamp {
+    position: absolute;
+    top: -20px;
+    right: 0px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.9;
+}
+
+.guarantee-text-dark {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #595959;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.guarantee-text-light {
+    font-family: Roboto;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    color: #BABABA;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.guarantee-text-light a {
+    color: #999999;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* СЕТКА ФУНКЦИЙ */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.f-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.f-icon-circle {
+    width: 36px;
+    height: 36px;
+    background-color: #2B57E3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.f-icon-circle svg {
+    width: 18px;
+    height: 18px;
+    fill: #FFFFFF;
+}
+
+.f-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 5px;
+}
+
+.f-desc {
+    font-size: 10px;
+    color: #666666;
+    line-height: 1.3;
+}
+
+
+
+.guarantee-section {
+    background: antiquewhite;
+    padding: 16px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.guarantee-box {
+    background-color: #f4f5f7;
+    /* Светло-серый фон как на скриншоте */
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative;
+}
+
+.guarantee-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.guarantee-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0c1222;
+    /* Темно-синий/черный цвет заголовка */
+    margin: 0;
+}
+
+/* Позиционируем иконку бейджа справа от заголовка */
+.guarantee-badge {
+    position: absolute;
+    top: -25px;
+    right: -10px;
+    width: 60px;
+    height: auto;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.guarantee-desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #555b6c;
+    /* Темно-серый текст */
+    text-align: center;
+    margin: 0;
+}
+
+.disclaimer-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #000;
+    /* Блеклый серый текст для мелкого шрифта */
+    text-align: center;
+    padding: 0 5px;
+}
+
+.stripe-element-container {
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #ccc;
+    /* Подставь свои цвета */
+    border-radius: 4px;
+    height: 40px;
+    /* Подгони под высоту своих инпутов */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Стили для заблокированной кнопки */
+.btn-green-pay:disabled {
+    opacity: 0.6;
+    /* Делает кнопку полупрозрачной */
+    cursor: not-allowed;
+    /* Курсор меняется на "запрещено" */
+    pointer-events: none;
+    /* Полностью отключает клики на уровне CSS */
+}
+
+
+
+
+/* Основной контейнер кнопки */
+.btn-pay-with-link {
+    background-color: #5dd47b;
+    border: none;
+    border-radius: 999px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    padding: 11px;
+    margin-bottom: 40px;
+}
+
+/* Эффект при наведении */
+.btn-pay-with-link:hover {
+    background-color: #54c270;
+}
+
+/* Эффект при клике (кнопка слегка вдавливается) */
+.btn-pay-with-link:active {
+    transform: scale(0.98);
+}
+
+/* Стили для текста "Pay with" */
+.btn-pay-with-link .pay-text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    /* Средняя толщина */
+    color: #000000;
+    margin-right: 6px;
+    /* Отступ до кружочка */
+    letter-spacing: -0.2px;
+}
+
+/* Стили для иконки */
+.btn-pay-with-link .link-icon {
+    margin-right: 3px;
+    /* Очень узкий отступ от кружочка до слова link, как в оригинале */
+    display: flex;
+}
+
+/* Стили для слова "link" */
+.btn-pay-with-link .link-word {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    /* Очень жирный шрифт */
+    color: #000000;
+    letter-spacing: -0.5px;
+    /* Буквы слегка прижаты друг к другу, имитируя оригинальный логотип */
+}
+
+/* Список с иконками */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 25px 0 40px 0;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.contact-item svg {
+    width: 24px;
+    height: 24px;
+    stroke: #245EE6;
+    /* Синий цвет иконок */
+    flex-shrink: 0;
+}
+
+.contact-item span {
+    font-size: 16px;
+    color: #595959;
+    font-family: Roboto;
+    font-weight: 400;
+}
+
+/* Ссылки с синими стрелками */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.nav-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: #2C2C2C;
+    font-size: 16px;
+    font-family: Roboto;
+    font-weight: 800;
+    font-style: ExtraBold;
+}
+
+.nav-link svg {
+    width: 24px;
+    height: 24px;
+    stroke: #4968EC;
+    /* Синий цвет стрелок */
+}
+
+/* Кнопка Contact Us */
+.btn-contact {
+    background-color: #E1E3F5;
+    border: 1px solid #3348D1;
+    border-radius: 37px;
+    color: #2C2C2C;
+    font-family: Inter;
+    font-weight: 900;
+    font-style: Black;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    width: 100%;
+    padding: 12px;
+    cursor: pointer;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
