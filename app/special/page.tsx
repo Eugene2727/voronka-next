@@ -24,6 +24,9 @@ export default function SpecialPage() {
 	const sdkInitRef = useRef(false)
 	const submitCardRef = useRef<any>(null)
 
+	// НОВЫЙ РЕФ ДЛЯ ХРАНЕНИЯ SDK (чтобы убивать его при ошибке)
+	const sdkInstanceRef = useRef<any>(null)
+
 	useEffect(() => {
 		// useEffect выполняется только в браузере, так что здесь sessionStorage безопасен
 		const savedEmail = sessionStorage.getItem('userEmail')
@@ -58,8 +61,11 @@ export default function SpecialPage() {
 		return () => clearInterval(timer)
 	}, [])
 
-	const preparePayment = async (targetEmail: string) => {
-		if (sdkInitRef.current) return
+	// ==========================================
+	// ПОДГОТОВКА ПЛАТЕЖА С ПОДДЕРЖКОЙ REFRESH
+	// ==========================================
+	const preparePayment = async (targetEmail: string, forceRefresh = false) => {
+		if (sdkInitRef.current && !forceRefresh) return
 		sdkInitRef.current = true
 
 		try {
@@ -85,14 +91,21 @@ export default function SpecialPage() {
 				throw new Error('Failed to get transaction ID')
 			}
 
-			await initTruegateSDK(data.payment_widget.transactionId)
+			// Передаем targetEmail дальше, чтобы знать, кого рестартовать при ошибке
+			await initTruegateSDK(data.payment_widget.transactionId, targetEmail)
 		} catch (error) {
 			setErrorMsg('Error loading payment form. Refresh page.')
 			sdkInitRef.current = false
 		}
 	}
 
-	const initTruegateSDK = async (transactionId: string) => {
+	// ==========================================
+	// ИНИЦИАЛИЗАЦИЯ И УНИЧТОЖЕНИЕ SDK
+	// ==========================================
+	const initTruegateSDK = async (
+		transactionId: string,
+		targetEmail: string,
+	) => {
 		await new Promise<void>(resolve => {
 			if (window.truegateSdk) resolve()
 			else {
@@ -102,6 +115,20 @@ export default function SpecialPage() {
 			}
 		})
 
+		// 1. УБИВАЕМ СТАРЫЙ SDK, ЕСЛИ ОН ЕСТЬ
+		if (sdkInstanceRef.current) {
+			if (typeof sdkInstanceRef.current.destroy === 'function') {
+				try {
+					sdkInstanceRef.current.destroy()
+				} catch (e) {
+					console.warn('Destroy error:', e)
+				}
+			}
+			sdkInstanceRef.current = null
+			submitCardRef.current = null
+		}
+
+		// 2. СОЗДАЕМ НОВЫЙ SDK
 		const sdkInstance = new window.truegateSdk({
 			id: 'payment-instance',
 			transactionId: transactionId,
@@ -114,8 +141,15 @@ export default function SpecialPage() {
 				setErrorMsg('🎉 Payment successful! Redirecting...')
 				setTimeout(() => (window.location.href = '/thankyou'), 1500)
 			} else if (payload.details.status === 'FAILED') {
-				setErrorMsg('Payment declined by your bank. Try another card.')
-				resetPayButton()
+				// 3. ПРИ ОШИБКЕ БЛОКИРУЕМ КНОПКУ И ПЕРЕСОЗДАЕМ ФОРМУ ЧЕРЕЗ 1.5 СЕК
+				setErrorMsg('Payment declined. Generating a new secure form...')
+				setIsPayDisabled(true)
+				setPayBtnText('Reloading...')
+
+				setTimeout(() => {
+					setErrorMsg('')
+					preparePayment(targetEmail, true) // Вызываем рестарт с флагом forceRefresh
+				}, 1500)
 			}
 		})
 
@@ -126,8 +160,11 @@ export default function SpecialPage() {
 
 		await sdkInstance.init()
 
+		// 4. СОХРАНЯЕМ ИНСТАНС ДЛЯ БУДУЩЕГО УДАЛЕНИЯ
+		sdkInstanceRef.current = sdkInstance
+
 		try {
-			// Очищаем DOM (на случай перезагрузок)
+			// Очищаем DOM (на случай если старые iframe зависли)
 			const numEl = document.getElementById('card-number')
 			const expEl = document.getElementById('card-expiration')
 			const cvvEl = document.getElementById('card-cvv')
@@ -150,7 +187,10 @@ export default function SpecialPage() {
 				},
 			})
 			submitCardRef.current = result.submit
+
+			// Форма загружена успешно — разблокируем кнопку
 			setIsPayDisabled(false)
+			setPayBtnText('PAY')
 		} catch (e) {
 			console.error('SDK Fields Init Error', e)
 		}
